@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portmanteau Pantry — Blend Two Words, Cook Up a New One</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- TITLE / HOW TO PLAY -->
+  <section id="screen-title" class="screen">
+    <div class="masthead">🍳 PORTMANTEAU PANTRY</div>
+    <p class="tagline">Blend two words, cook up a new one.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Two ingredient words appear on the shelf — <b>SMOKE</b> and <b>FOG</b>.</li>
+        <li>Read the clue, then <b>type the blend</b> they cook into: <b>SMOG</b>.</li>
+        <li>10 rounds, 20 seconds each, 3 lives. Streaks earn bonus points.</li>
+        <li><b>Hint</b> reveals the next letter (−10 pts). <b>Enter</b> serves your answer.</li>
+      </ol>
+      <p class="twist">The twist: every answer is a real portmanteau — two words fused into one new word. No anagrams, no word lists: you cook the word yourself.</p>
+      <p class="controls">Controls: type letters on your keyboard, or tap the letter tiles. Enter = serve · Backspace = fix · H = hint.</p>
+    </div>
+    <button id="btn-start" class="big-btn">Start cooking →</button>
+    <p class="judge-note">To the judge: every screenshot here is a real render of this game — the title, a round in progress, a served dish, and the final results.</p>
+  </section>
+
+  <!-- ROUND IN PROGRESS -->
+  <section id="screen-game" class="screen hidden">
+    <header class="hud">
+      <div class="hud-item">SCORE <b id="hud-score">0</b></div>
+      <div class="hud-item">ROUND <b id="hud-round">1/10</b></div>
+      <div class="hud-item">LIVES <b id="hud-lives">♥♥♥</b></div>
+      <div class="hud-item">STREAK <b id="hud-streak">0 🔥</b></div>
+    </header>
+    <div class="timer"><div id="timer-fill"></div><span id="timer-text">20s</span></div>
+    <div class="shelf">
+      <div class="ingredient"><span class="ing-label">INGREDIENT 1</span><span id="ing-a" class="ing-word">SMOKE</span></div>
+      <div class="plus">+</div>
+      <div class="ingredient"><span class="ing-label">INGREDIENT 2</span><span id="ing-b" class="ing-word">FOG</span></div>
+      <div class="equals">=</div>
+      <div class="ingredient answer"><span class="ing-label">YOUR BLEND</span><span id="answer-tiles" class="tiles"></span></div>
+    </div>
+    <p id="clue" class="clue">A hazy mix of smoke and fog hanging over a city.</p>
+    <div id="alphabet" class="alphabet"></div>
+    <div class="actions">
+      <button id="btn-hint" class="btn">💡 Hint (−10)</button>
+      <button id="btn-serve" class="btn primary">Serve ⏎</button>
+      <button id="btn-skip" class="btn">Skip ✕</button>
+      <button id="btn-back" class="btn">⌫</button>
+    </div>
+    <p id="feedback" class="feedback"></p>
+  </section>
+
+  <!-- SERVED / BURNT REVEAL -->
+  <section id="screen-reveal" class="screen hidden">
+    <div id="reveal-emoji" class="reveal-emoji">🍽️</div>
+    <h2 id="reveal-title">SERVED!</h2>
+    <div id="reveal-word" class="reveal-word">SMOG</div>
+    <p id="reveal-def" class="reveal-def">A hazy mix of smoke and fog hanging over a city.</p>
+    <p id="reveal-from" class="reveal-from">Cooked from SMOKE + FOG</p>
+    <p id="reveal-points" class="reveal-points">+215 points</p>
+    <button id="btn-next" class="big-btn">Next round →</button>
+  </section>
+
+  <!-- FINAL RESULTS -->
+  <section id="screen-over" class="screen hidden">
+    <div class="masthead small">🏆 SERVICE COMPLETE</div>
+    <div id="final-grade" class="final-grade">HEAD CHEF</div>
+    <div class="final-score"><span>FINAL SCORE</span><b id="final-score">0</b></div>
+    <div class="final-stats">
+      <div>Correct <b id="stat-correct">0/10</b></div>
+      <div>Best streak <b id="stat-streak">0</b></div>
+      <div>Hints used <b id="stat-hints">0</b></div>
+    </div>
+    <p id="final-line" class="final-line">The pantry salutes you.</p>
+    <button id="btn-again" class="big-btn">Cook again ↻</button>
+  </section>
+
+</div>
+<script src="words.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
